@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="HR Digital Centre, Dhuthuwa Ramgarh">
+<meta property="og:description" content="PAN card, Voter ID, Ration card, Aadhaar link, Jati/Awasiya praman patra. Vikash Chowk, Dhuthuwa, Ramgarh, Jharkhand. WhatsApp 6206146730.">
+<meta property="og:type" content="website">
+<title>HR Digital Centre</title>
+<meta name="claude:search" content="Website of HR Digital Centre, a CSC style digital service shop in Dhuthuwa, Ramgarh, Jharkhand. Visitors see rates, benefits and documents for PAN, Voter ID, ration card, Aadhaar PAN link and certificates, ask a helper, and contact the shop. Dark, red and yellow with 3D cards.">
+<meta name="description" content="Website of HR Digital Centre, a CSC style digital service shop at Vikash Chowk, Dhuthuwa, Ramgarh, Jharkhand. Shows rates for PAN card, Voter ID, ration card, Aadhaar PAN link and jati awasiya certificate with a 3D animated hero, a card by card benefits guide, an AI helper, customer reviews and WhatsApp, call and SMS contact. Dark, bold, red and yellow like the shop signboard. Also called online form shop, jan seva kendra, cyber cafe.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Unbounded:wght@600;800;900&display=swap">
+<style>
+/* Layout: sticky bar, split hero (copy left, orbiting 3D cards right), rate ticker, 3D tilt service cards, AI helper, reviews, contact. Look comes from the shop: signboard red and yellow on near black, pink wall glow. */
+:root{
+  --bg:#0b0610; --bg2:#150a1c; --panel:#1b0f24; --line:rgba(255,255,255,.12);
+  --ink:#fff4fa; --mute:#bfa8bb; --red:#ff2e3b; --gold:#ffc233; --pink:#ff4fa3; --ok:#3ddc97;
+  --display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px; overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 85% -5%,rgba(255,79,163,.22),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(255,46,59,.14),transparent 60%);
+  background-repeat:no-repeat;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4.6vw,2.7rem);font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+section{padding-block:clamp(44px,8vw,88px)}
+.sec-head{display:grid;gap:10px;margin-bottom:30px;max-width:720px}
+.sec-head p{color:var(--mute)}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));background:rgba(11,6,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.logo{width:40px;height:40px;border-radius:50%;background:conic-gradient(from 210deg,#1d4ed8,#ff2e3b,#1d4ed8);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:.85rem;color:#fff;flex:none;box-shadow:0 0 0 2px #fff3}
+.brand b{font-family:var(--display);font-size:.95rem;letter-spacing:.02em;white-space:nowrap}
+.brand small{display:block;color:var(--mute);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+nav.menu{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav.menu a{padding:8px 12px;border-radius:99px;text-decoration:none;font-size:.88rem;color:var(--mute);white-space:nowrap}
+nav.menu a:hover,nav.menu a:focus-visible{color:var(--ink);background:var(--line);outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:14px;color:#fff;background:var(--red);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px -8px var(--red)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.wa{background:#18b957;color:#04170b}
+.btn.wa:hover{box-shadow:0 10px 28px -8px #18b957}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:9px 14px;font-size:.88rem;border-radius:11px}
+@media(max-width:760px){.bar .wa-top{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding-block:clamp(28px,5vw,56px) 24px}
+.hero h1{font-size:clamp(2.1rem,7vw,4.6rem);font-weight:900;letter-spacing:-.02em;margin:14px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(1rem,2.4vw,1.2rem);color:var(--mute);max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:.85rem}
+.chip b{color:var(--gold)}
+#stage{position:relative;height:clamp(300px,52vw,540px);min-width:0;border-radius:28px;background:radial-gradient(circle at 50% 50%,rgba(255,46,59,.18),transparent 62%);cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:.72rem;color:var(--mute);letter-spacing:.1em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr}#stage{order:-1;height:clamp(280px,70vw,380px)}}
+
+/* ticker */
+.ticker{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));overflow:hidden;background:var(--gold);color:#1a0b00;border-block:3px solid #1a0b00;transform:rotate(-1.2deg);margin-block:20px}
+.track{display:flex;width:max-content;animation:run 32s linear infinite}
+.track span{padding:12px 26px;font-family:var(--display);font-weight:800;font-size:clamp(.85rem,2.4vw,1.1rem);white-space:nowrap}
+.track span i{font-style:normal;color:var(--red);margin-left:10px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* service cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px;perspective:1200px}
+.scard{position:relative;background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s;will-change:transform}
+.scard:hover{border-color:rgba(255,194,51,.5)}
+.scard canvas{width:100%;aspect-ratio:16/10;display:block;border-radius:16px;transform:translateZ(36px);box-shadow:0 18px 40px -14px rgba(0,0,0,.8)}
+.scard .row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;transform:translateZ(20px)}
+.scard h3{font-size:1.08rem;font-weight:800}
+.price{flex:none;text-align:right;font-family:var(--display);font-weight:900;font-size:1.5rem;color:var(--gold);line-height:1}
+.price small{display:block;font-family:var(--body);font-weight:400;font-size:.68rem;color:var(--mute);margin-top:4px}
+.scard h4{margin:6px 0 6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.scard ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.92rem}
+.scard li{padding-left:22px;position:relative}
+.scard li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:2.5px solid var(--ok);border-bottom:2.5px solid var(--ok);transform:rotate(-45deg)}
+.scard .docs li::before{border-color:var(--gold)}
+.scard .note{font-size:.8rem;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px}
+.scard .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.scard.more{justify-content:center;background:repeating-linear-gradient(135deg,rgba(255,194,51,.07) 0 14px,transparent 14px 28px),var(--panel)}
+
+/* rate table */
+.rates{display:grid;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel)}
+.rates div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:center}
+.rates div:last-child{border:0}
+.rates div:nth-child(odd){background:rgba(255,255,255,.025)}
+.rates span:first-child{min-width:0}
+.rates b{font-family:var(--display);color:var(--gold);font-size:1.15rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fine{font-size:.82rem;color:var(--mute);margin-top:14px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.step{padding:20px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.step b{display:block;font-family:var(--display);color:var(--red);font-size:1.6rem;margin-bottom:6px}
+
+/* AI helper */
+.ai{border:1px solid var(--line);border-radius:28px;background:linear-gradient(170deg,#241032,var(--bg2));padding:clamp(16px,3vw,28px);display:grid;gap:16px}
+.log{display:flex;flex-direction:column;gap:10px;max-height:380px;overflow-y:auto;padding-right:4px;min-height:120px}
+.msg{padding:12px 15px;border-radius:16px;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.msg.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{font:inherit;font-size:.85rem;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.quick button:hover{border-color:var(--gold)}
+.ask{display:flex;gap:10px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:13px 15px;min-width:0}
+textarea{resize:vertical;min-height:92px}
+::placeholder{color:#8f7a8c}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:860px){.rv{grid-template-columns:1fr}}
+.form{display:grid;gap:12px;padding:20px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.stars{display:flex;gap:4px}
+.stars button{background:none;border:0;font-size:2rem;line-height:1;color:#5b4560;cursor:pointer;padding:2px 4px}
+.stars button.on{color:var(--gold)}
+.list{display:grid;gap:12px}
+.rev{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.rev .st{color:var(--gold);letter-spacing:2px}
+.rev small{color:var(--mute)}
+.empty{padding:22px;border:1.5px dashed var(--line);border-radius:18px;color:var(--mute)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.card{padding:24px;border-radius:24px;border:1px solid var(--line);background:var(--panel);display:grid;gap:12px;align-content:start;min-width:0}
+.big-num{font-family:var(--display);font-weight:900;font-size:clamp(1.6rem,6vw,2.4rem);letter-spacing:.02em;user-select:all;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:.85rem;text-align:center}
+
+/* floating whatsapp */
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:8px;background:#18b957;color:#04170b;font-weight:700;text-decoration:none;padding:14px 20px;border-radius:99px;box-shadow:0 12px 30px -8px #18b957}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #18b957;animation:ping 2.2s infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.35);opacity:0}}
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes hue{to{background-position:200% 0}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shine{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes glow{50%{text-shadow:0 0 20px rgba(255,194,51,.8)}}
+@keyframes drift{50%{transform:translate(40px,-30px) scale(1.15)}}
+.hero>div:first-child>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>div:first-child>*:nth-child(2){animation-delay:.1s}
+.hero>div:first-child>*:nth-child(3){animation-delay:.2s}
+.hero>div:first-child>*:nth-child(4){animation-delay:.3s}
+.hero>div:first-child>*:nth-child(5){animation-delay:.4s}
+.hero h1 em{background-image:linear-gradient(90deg,var(--gold),var(--red),var(--pink),var(--gold));background-size:200% 100%;animation:hue 4s linear infinite}
+.chip{animation:bob 3.4s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-.7s}.chip:nth-child(3){animation-delay:-1.4s}.chip:nth-child(4){animation-delay:-2.1s}.chip:nth-child(5){animation-delay:-2.8s}
+.logo{animation:spin 9s linear infinite}
+.price{animation:glow 2.4s ease-in-out infinite}
+.scard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.1) 50%,transparent 62%);background-size:250% 100%;animation:shine 5s ease-in-out infinite}
+.scard:nth-child(2)::before{animation-delay:-1s}.scard:nth-child(3)::before{animation-delay:-2s}.scard:nth-child(4)::before{animation-delay:-3s}.scard:nth-child(5)::before{animation-delay:-4s}
+.btn.wa{animation:glow 2.8s ease-in-out infinite}
+body::after{content:"";position:fixed;z-index:-1;width:420px;height:420px;left:-120px;bottom:5%;border-radius:50%;background:radial-gradient(circle,rgba(255,46,59,.22),transparent 65%);animation:drift 14s ease-in-out infinite;pointer-events:none}
+@supports (animation-timeline:view()){
+  .sec-head,.step,.rates,.ai,.form,.card{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* polish */
+section,#top{scroll-margin-top:calc(74px + env(safe-area-inset-top,0px))}
+.sec-head{margin-inline:auto;text-align:center;justify-items:center}
+.sec-head h2::after{content:"";display:block;width:72px;height:5px;margin:14px auto 0;border-radius:9px;background:linear-gradient(90deg,var(--gold),var(--red),var(--pink))}
+#jharkhand .step{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--panel),var(--bg2));box-shadow:0 18px 40px -24px #000;transition:transform .2s,border-color .2s}
+#jharkhand .step::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--gold),var(--red))}
+#jharkhand .step:hover{transform:translateY(-6px);border-color:var(--gold)}
+#jharkhand h3{font-size:1.05rem;color:var(--gold);margin-bottom:10px}
+.cta .btn{border-radius:99px}
+.card,.form,.rates,.ai{box-shadow:0 24px 60px -36px var(--pink)}
+footer small{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);font-weight:600}
+@media(max-width:560px){.hero .cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="HR Digital Centre">
+      <span class="logo">HR</span>
+      <span><b>HR DIGITAL CENTRE</b><small>Dhuthuwa · Ramgarh</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#seva">Sevayein</a><a href="#rate">Rate</a><a href="#jharkhand">Jharkhand</a><a href="#ai">AI Madad</a><a href="#review">Review</a><a href="#contact">Sampark</a>
+    </nav>
+    <a class="btn wa sm wa-top" data-wa="Namaste HR Digital Centre, mujhe ek seva ke baare me jaankari chahiye." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <div>
+      <span class="eyebrow">Vikash Chowk · Dhuthuwa · Ramgarh, Jharkhand</span>
+      <h1>Sare sarkari kaam. <em>Ek hi dukaan.</em></h1>
+      <p class="lead">PAN card, Voter ID, Ration card, Aadhaar link aur jati ya awasiya praman patra. Documents laiye, baaki form aur online kaam hum sambhal lenge.</p>
+      <div class="cta">
+        <a class="btn wa" data-wa="Namaste HR Digital Centre, mujhe seva ke baare me jaankari chahiye." target="_blank" rel="noopener">WhatsApp pe baat karein</a>
+        <a class="btn ghost" href="#rate">Rate dekhein</a>
+      </div>
+      <div class="chips">
+        <span class="chip">PAN <b>₹200</b></span><span class="chip">Voter ID <b>₹100</b></span><span class="chip">Ration <b>₹100</b></span><span class="chip">Link <b>₹100</b></span><span class="chip">Praman patra <b>₹500</b></span>
+      </div>
+    </div>
+    <div id="stage" aria-label="3D ghoomte hue sarkari cards"><span class="hint">Ghumane ke liye hilayein</span></div>
+  </div>
+</main>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="wrap">
+  <section id="seva">
+    <div class="sec-head">
+      <span class="eyebrow">Sevayein aur fayde</span>
+      <h2>Kaun sa card kyun banwana chahiye</h2>
+      <p>Har card ka chhota sa design, uske fayde aur banwane ke liye kaun se documents lagte hain. Card par mouse ya ungli le jaayein.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="rate">
+    <div class="sec-head">
+      <span class="eyebrow">Rate list</span>
+      <h2>Saaf rate, koi chhupa kharcha nahi</h2>
+    </div>
+    <div class="rates" id="rates"></div>
+    <p class="fine">Ye hamari seva ka charge hai. Sarkari fee, jahan lagti hai, alag ho sakti hai. Pakka karne ke liye pehle WhatsApp par puchh lein.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="eyebrow">Kaise hota hai kaam</span><h2>Teen kadam me kaam khatam</h2></div>
+    <div class="steps">
+      <div class="step"><b>1</b>Dukaan par aayein ya WhatsApp karein aur batayein kaun si seva chahiye.</div>
+      <div class="step"><b>2</b>Documents dikhayein. Hum form bharte hain aur online process karte hain.</div>
+      <div class="step"><b>3</b>Receipt ya acknowledgement lein. Status ke liye hamse puchh sakte hain.</div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <span class="eyebrow">AI Madad</span>
+      <h2>Kuch samajh nahi aaya? AI se puchhiye</h2>
+      <p>Kaun sa card chahiye, kya fayda hai, kitne paise aur kaun se documents lagenge, saral Hindi me jawab milega.</p>
+    </div>
+    <div class="ai">
+      <div class="log" id="log" aria-live="polite"><div class="msg bot">Namaste! Main HR Digital Centre ka madadgaar hoon. Card, rate ya documents ke baare me kuch bhi puchhiye.</div></div>
+      <div class="quick" id="quick"></div>
+      <form class="ask" id="askf"><input id="q" type="text" placeholder="Jaise: PAN card ke liye kya kya lagega?" autocomplete="off" aria-label="Apna sawal likhein"><button class="btn" id="askb" type="submit">Puchho</button></form>
+    </div>
+  </section>
+
+  <section id="review">
+    <div class="sec-head">
+      <span class="eyebrow">Review</span>
+      <h2>Aapka anubhav kaisa raha?</h2>
+      <p>Do line likhiye. Review seedha hamare WhatsApp par aa jayega.</p>
+    </div>
+    <div class="rv">
+      <form class="form" id="rf">
+        <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+        <input id="rname" type="text" placeholder="Aapka naam" aria-label="Aapka naam" autocomplete="name">
+        <textarea id="rtext" placeholder="Kaam kaisa laga, kitni jaldi hua?" aria-label="Aapka review"></textarea>
+        <div class="cta" style="margin:0">
+          <a class="btn wa" id="rwa" target="_blank" rel="noopener">WhatsApp pe bhejein</a>
+          <button class="btn ghost" id="rsave" type="submit" hidden>Yahan bhi save karein</button>
+        </div>
+        <p class="fine" id="rmsg" style="margin:0"></p>
+      </form>
+      <div class="list" id="rlist"><div class="empty">Abhi koi review save nahi hua. Pehla review aap likhiye.</div></div>
+    </div>
+  </section>
+
+  <section id="jharkhand">
+    <div class="sec-head"><span class="eyebrow">Jharkhand</span><h2>Jharkhand ki sewayein aur yojana</h2><p>Form bharne me madad ke liye dukaan par aayein. Labh patrata par hi milta hai.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Praman patra (JharSewa)</h3>Aay, jati, niwas, EWS, janm, mrityu aur vivah registration.</div>
+      <div class="step"><h3>Maiya Samman</h3>18 se 50 saal ki patra mahilaon ko ₹2,500 mahina.</div>
+      <div class="step"><h3>Abua Awas</h3>Pakka ghar banane ke liye ₹2 lakh.</div>
+      <div class="step"><h3>Abua Swasthya</h3>Saal me ₹15 lakh tak cashless ilaaj.</div>
+      <div class="step"><h3>Sarvajan Pension</h3>Buzurg, vidhwa aur divyang ko ₹1,000 mahina.</div>
+      <div class="step"><h3>e-Kalyan Scholarship</h3>ST, SC aur BC students ke liye padhai me madad.</div>
+    </div>
+    <p class="fine">HR Digital Centre ek private dukaan hai, sarkari office nahi. Rakam December 2026 me web par mili jaankari se hai; apply se pehle sarkari portal par jaanch karein.</p>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><span class="eyebrow">Sampark</span><h2>Seedha baat karein</h2></div>
+    <div class="contact">
+      <div class="card">
+        <span class="eyebrow">Phone / WhatsApp</span>
+        <div class="big-num" id="num">6206146730</div>
+        <div class="cta" style="margin:0">
+          <a class="btn wa" data-wa="Namaste HR Digital Centre, mujhe jaankari chahiye." target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="tel:+916206146730">Call karein</a>
+          <a class="btn ghost" href="sms:+916206146730?body=Namaste%20HR%20Digital%20Centre">SMS</a>
+          <button class="btn ghost" id="copy" type="button">Number copy</button>
+            <a class="btn ghost" href="https://www.instagram.com/ramgarh_poster_boy.jh24" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <p class="fine" style="margin:0">Call ya SMS na khule to upar ka number copy karke dial kar lein.</p>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Pata</span>
+        <p><b>HR Digital Centre</b><br>Vikash Chowk, Dhuthuwa<br>Dulmi, Ramgarh, Jharkhand · PIN 829110</p>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=HR+Digital+Centre+Vikash+Chowk+Dhuthuwa+Ramgarh+Jharkhand+829110">Map me dekhein</a>
+        <p class="fine" style="margin:0">All service available. Dukaan par photocopy, print aur lamination bhi hota hai.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>© HR Digital Centre, Vikash Chowk, Dhuthuwa. Dikhaye gaye card designs namoone hain, asli card nahi.<br><small>Web design by Md Ruhan</small></footer>
+
+<a class="fab" data-wa="Namaste HR Digital Centre, mujhe jaankari chahiye." target="_blank" rel="noopener" aria-label="WhatsApp par baat karein"><span aria-hidden="true">●</span> WhatsApp</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const PHONE='916206146730';
+const waUrl=t=>'https://wa.me/'+PHONE+'?text='+encodeURIComponent(t);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waUrl(a.getAttribute('data-wa'))});
+
+const S=[
+ {id:'pan',title:'PAN CARD',sub:'PERMANENT ACCOUNT NUMBER',name:'PAN Card banwana',price:200,c1:'#1537ff',c2:'#00c6ff',
+  fayde:['Bank account aur loan ke liye zaroori','Income Tax Return (ITR) bharne me kaam aata hai','Bade lenden aur property kharid-bikri me chahiye','Demat, share aur mutual fund ke KYC me kaam aata hai','Umar bhar valid pehchaan ka document'],
+  docs:['Aadhaar card','Aadhaar se linked mobile (OTP ke liye)','Passport size photo aur signature']},
+ {id:'voter',title:'VOTER ID',sub:'ELECTOR PHOTO IDENTITY CARD',name:'Voter ID Card',price:100,c1:'#ff2e3b',c2:'#ff9a1f',
+  fayde:['Chunav me vote dene ka adhikaar','Pehchaan aur address proof ke roop me chalta hai','Umar ka praman bhi mil jata hai','Sarkari form aur yojanaon me supporting document'],
+  docs:['Aadhaar card','Passport size photo','Umar ka praman (marksheet ya janm praman patra)','Address proof'],note:'18 saal ya usse upar ki umar par banta hai.'},
+ {id:'ration',title:'RATION CARD',sub:'FOOD AND PUBLIC DISTRIBUTION',name:'Ration Card apply',price:100,c1:'#0b8f5a',c2:'#b6e63a',
+  fayde:['Sarkari yojana ke anusaar sasta ya muft anaaj','Poore parivar ka pehchaan aur address record','Kai sarkari yojanaon ka labh lene me madad','Praman patra banwane me supporting document'],
+  docs:['Sabhi sadasyon ka Aadhaar','Parivar ke mukhiya ki photo','Address proof','Parivar ki aay ya kaam ki jaankari']},
+ {id:'link',title:'PAN ⇄ AADHAAR',sub:'LINKING SERVICE',name:'Aadhaar link aur PAN link',price:100,c1:'#7c3aed',c2:'#ff4fa3',
+  fayde:['PAN ke band (inoperative) hone se bachav','ITR bharna aur refund milna aasan','Bank aur investment KYC me dikkat nahi','Aadhaar se PAN ki pehchaan verify ho jati hai'],
+  docs:['PAN card ya PAN number','Aadhaar number','Aadhaar se linked mobile (OTP)'],note:'Sarkari fee agar lagti ho to alag batayi jayegi.'},
+ {id:'cert',title:'JATI / AWASIYA',sub:'PRAMAN PATRA (CERTIFICATE)',name:'Jati aur Awasiya praman patra',price:500,c1:'#f59e0b',c2:'#9a3412',
+  fayde:['School, college aur scholarship me admission ke liye','Sarkari naukri aur form me arakshan ka labh','Kai sarkari yojanaon ke liye zaroori','Is jagah ke nivasi hone ka praman'],
+  docs:['Aadhaar card','Ration card ya parivar ka record','Passport size photo','Swaghoshna patra ya purana praman (agar ho)','Ghar ya jameen ke kagaz (jahan zaroori ho)']}
+];
+
+/* card art */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawCard(cv,s){
+  const w=cv.width=640,h=cv.height=400,c=cv.getContext('2d');
+  c.clearRect(0,0,w,h);c.save();rr(c,0,0,w,h,30);c.clip();
+  const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,s.c1);g.addColorStop(1,s.c2);c.fillStyle=g;c.fillRect(0,0,w,h);
+  c.globalAlpha=.13;c.fillStyle='#fff';
+  for(let i=0;i<7;i++){c.beginPath();c.arc(w-40-i*38,h+10-i*20,120+i*14,0,7);c.stroke&&0;c.fill()}
+  c.globalAlpha=1;
+  c.fillStyle='rgba(0,0,0,.3)';c.fillRect(0,0,w,84);
+  c.fillStyle='#fff';c.textBaseline='alphabetic';c.textAlign='left';
+  c.font='800 34px Sora, Arial, sans-serif';c.fillText(s.title,28,54);
+  c.font='600 13px Sora, Arial, sans-serif';c.globalAlpha=.85;c.fillText(s.sub,28,74);c.globalAlpha=1;
+  /* photo */
+  c.fillStyle='rgba(255,255,255,.9)';rr(c,34,118,150,176,16);c.fill();
+  c.fillStyle='rgba(20,10,30,.55)';c.beginPath();c.arc(109,184,32,0,7);c.fill();
+  c.beginPath();c.ellipse(109,276,56,46,0,Math.PI,0);c.fill();
+  /* chip */
+  const cg=c.createLinearGradient(0,0,80,60);cg.addColorStop(0,'#ffe9a8');cg.addColorStop(1,'#c9962d');
+  c.fillStyle=cg;rr(c,w-130,118,84,62,10);c.fill();
+  c.strokeStyle='rgba(80,50,0,.5)';c.lineWidth=2;c.beginPath();c.moveTo(w-130,149);c.lineTo(w-46,149);c.moveTo(w-88,118);c.lineTo(w-88,180);c.stroke();
+  /* lines */
+  c.fillStyle='rgba(255,255,255,.88)';
+  [[214,128,230],[214,166,170],[214,204,250],[214,242,200]].forEach(l=>{rr(c,l[0],l[1],l[2],16,8);c.fill()});
+  c.fillStyle='rgba(255,255,255,.45)';rr(c,214,278,130,12,6);c.fill();
+  /* footer */
+  c.fillStyle='rgba(0,0,0,.32)';c.fillRect(0,340,w,60);
+  c.fillStyle='#fff';c.font='700 15px Sora, Arial, sans-serif';c.fillText('HR DIGITAL CENTRE',28,376);
+  c.textAlign='right';c.globalAlpha=.8;c.font='600 12px Sora, Arial, sans-serif';c.fillText('NAMOONA DESIGN · SAMPLE',w-28,376);
+  c.restore();
+}
+
+/* grid */
+const grid=document.getElementById('grid');
+function li(a){return a.map(x=>'<li>'+x.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('')}
+S.forEach(s=>{
+  const el=document.createElement('article');el.className='scard';el.id='c-'+s.id;
+  el.innerHTML='<canvas aria-label="'+s.title+' ka namoona design"></canvas>'+
+   '<div class="row"><h3>'+s.name+'</h3><div class="price">₹'+s.price+'<small>seva charge</small></div></div>'+
+   '<div><h4>Fayde</h4><ul>'+li(s.fayde)+'</ul></div>'+
+   '<div><h4>Kya kya lagega</h4><ul class="docs">'+li(s.docs)+'</ul></div>'+
+   (s.note?'<p class="note">'+s.note+'</p>':'')+
+   '<div class="acts"><a class="btn wa sm" target="_blank" rel="noopener">WhatsApp pe apply</a><button class="btn ghost sm" type="button">AI se puchho</button></div>';
+  grid.appendChild(el);
+  drawCard(el.querySelector('canvas'),s);
+  el.querySelector('.wa').href=waUrl('Namaste HR Digital Centre, mujhe '+s.name+' karwana hai (₹'+s.price+'). Kya kya documents lagenge?');
+  el.querySelector('.ghost').addEventListener('click',()=>{document.getElementById('ai').scrollIntoView({behavior:'smooth'});ask(s.name+' ke fayde aur documents batayein')});
+  /* 3D tilt */
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(6px)'});
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+});
+const more=document.createElement('article');more.className='scard more';
+more.innerHTML='<h3>Aur bhi sari sevayein</h3><p style="color:var(--mute)">Online form bharna, photocopy, print, lamination aur anya sarkari kaam. Jo kaam yahan nahi likha, wo bhi puchh sakte hain.</p><div class="acts"><a class="btn wa sm" target="_blank" rel="noopener">Puchhein</a></div>';
+more.querySelector('.wa').href=waUrl('Namaste HR Digital Centre, mujhe ek aur seva ke baare me puchhna hai.');
+grid.appendChild(more);
+
+/* ticker + rates */
+const T=S.map(s=>s.name.toUpperCase()+' <i>₹'+s.price+'</i>');
+document.getElementById('track').innerHTML=[...T,...T,...T,...T].map(t=>'<span>'+t+'</span>').join('');
+document.getElementById('rates').innerHTML=S.map(s=>'<div><span>'+s.name+'</span><b>₹'+s.price+'</b></div>').join('')+'<div><span>Baaki sari sevayein</span><b>Puchhein</b></div>';
+
+/* copy */
+document.getElementById('copy').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText('6206146730');b.textContent='Copy ho gaya'}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('num'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Number chuna gaya'}
+  setTimeout(()=>b.textContent='Number copy',2000);
+});
+
+/* AI helper */
+const log=document.getElementById('log'),qin=document.getElementById('q'),askb=document.getElementById('askb');
+const KB=S.map(s=>s.name+' (seva charge ₹'+s.price+'). Fayde: '+s.fayde.join('; ')+'. Documents: '+s.docs.join('; ')+'.'+(s.note?' '+s.note:'')).join('\n');
+const RULES='Tum HR Digital Centre (Vikash Chowk, Dhuthuwa, Ramgarh, Jharkhand, phone/WhatsApp 6206146730) ke madadgaar ho. Gaon ke logon ko saral Hinglish (Roman Hindi) me, chhote jawab do, 5-6 line se zyada nahi. Sirf neeche di gayi seva aur rate batao; rate dukaan ka seva charge hai, sarkari fee alag ho sakti hai. Jo jaankari na ho wo andaza mat lagao, bolo ki WhatsApp par dukaan se pakka kar lein. Jawab ke ant me, jahan sahi lage, WhatsApp par aane ko kaho.\n\nSevayein:\n'+KB+'\nAur sari sevayein: online form, photocopy, print, lamination, puchhne par.';
+const turns=[];let sampleFn=null,busy=false;
+if(window.claude&&claude.use){claude.use('sample').then(f=>{sampleFn=f||null}).catch(()=>{})}
+function bubble(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function local(q){
+  q=q.toLowerCase();
+  const key=[['pan',/pan|permanent/],['voter',/voter|vote|matdata|election/],['ration',/ration|rashan|anaaj|anaj/],['link',/link|aadhaar|aadhar|adhar|addhar/],['cert',/jati|jaati|awasiya|aawasi|nivas|caste|residen|praman/]];
+  for(const [id,re] of key){if(re.test(q)){const s=S.find(x=>x.id===id);return s.name+' ka seva charge ₹'+s.price+' hai.\n\nFayde:\n- '+s.fayde.join('\n- ')+'\n\nLagne wale documents:\n- '+s.docs.join('\n- ')+(s.note?'\n\n'+s.note:'')+'\n\nPakka karne ke liye WhatsApp par 6206146730 par sampark karein.'}}
+  if(/rate|price|kitna|paisa|charge|fees|kharcha/.test(q))return 'Hamare rate:\n'+S.map(s=>'- '+s.name+': ₹'+s.price).join('\n')+'\n\nSarkari fee alag ho sakti hai. Pakka karne ke liye WhatsApp karein.';
+  if(/kahan|address|pata|location|kaha/.test(q))return 'HR Digital Centre, Vikash Chowk, Dhuthuwa, Ramgarh, Jharkhand (PIN 829110). Phone aur WhatsApp: 6206146730.';
+  return 'Is baare me pakka jaankari dukaan se milegi. WhatsApp ya call karein: 6206146730. Aap PAN, Voter ID, Ration card, Aadhaar link ya jati/awasiya praman patra ke baare me puchh sakte hain.';
+}
+async function ask(q){
+  q=(q||'').trim();if(!q||busy)return;
+  busy=true;askb.disabled=true;qin.value='';
+  bubble(q,'me');const out=bubble('Soch raha hoon...','bot');
+  if(sampleFn){
+    turns.push({role:'user',content:q});
+    try{
+      const r=await sampleFn([{role:'user',content:RULES},...turns.slice(-8)],{cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});
+      turns.push({role:'assistant',content:r.text});out.textContent=r.text;
+    }catch(e){
+      turns.pop();
+      if(e&&(e.code==='not_granted'||e.code==='sampling_disabled'||e.code==='not_declared'||e.code==='capability_disabled'||e.code==='capability_removed')){sampleFn=null;out.textContent=local(q)}
+      else if(e&&e.code==='cancelled'){out.textContent=e.text||'Ruk gaya.'}
+      else out.textContent=(e&&e.text)?e.text+'\n\n(Jawab beech me ruk gaya, dobara puchhein.)':local(q);
+    }
+  }else{out.textContent=local(q)}
+  busy=false;askb.disabled=false;log.scrollTop=log.scrollHeight;
+}
+document.getElementById('askf').addEventListener('submit',e=>{e.preventDefault();ask(qin.value)});
+const quick=document.getElementById('quick');
+['PAN card ke fayde kya hain?','Voter ID ke liye kya lagega?','Sabse sasta kaun sa kaam hai?','Jati praman patra kyun zaroori hai?'].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>ask(t));quick.appendChild(b)});
+
+/* reviews */
+let stars=5;
+const starBox=document.getElementById('stars'),rtext=document.getElementById('rtext'),rname=document.getElementById('rname'),rwa=document.getElementById('rwa'),rmsg=document.getElementById('rmsg'),rsave=document.getElementById('rsave');
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('role','radio');b.setAttribute('aria-label',i+' star');b.addEventListener('click',()=>{stars=i;paint()});starBox.appendChild(b)}
+function paint(){[...starBox.children].forEach((b,i)=>{b.classList.toggle('on',i<stars);b.setAttribute('aria-checked',String(i+1===stars))});upd()}
+function upd(){rwa.href=waUrl('Review ('+stars+'/5 star) - '+(rname.value.trim()||'Grahak')+': '+(rtext.value.trim()||'Seva achhi lagi.'))}
+rname.addEventListener('input',upd);rtext.addEventListener('input',upd);paint();
+let rdb=null;
+if(window.claude&&claude.use){claude.use('db').then(db=>{
+  if(!db)return;rdb=db;rsave.hidden=false;
+  const list=document.getElementById('rlist');
+  db.collection('reviews').orderBy('ts','desc').limit(30).onSnapshot(snap=>{
+    if(snap.empty){return}
+    list.replaceChildren(...snap.docs.map(d=>{const v=d.data()||{};const el=document.createElement('div');el.className='rev';
+      const st=document.createElement('div');st.className='st';st.textContent='★'.repeat(Math.max(1,Math.min(5,Number(v.stars)||5)));
+      const p=document.createElement('p');p.textContent=String(v.text||'');
+      const sm=document.createElement('small');sm.textContent=String(v.name||'Grahak');
+      el.append(st,p,sm);return el}));
+  },()=>{});
+}).catch(()=>{})}
+document.getElementById('rf').addEventListener('submit',async e=>{
+  e.preventDefault();if(!rdb)return;
+  const text=rtext.value.trim();if(!text){rmsg.textContent='Pehle review likhein.';return}
+  rsave.disabled=true;
+  try{await rdb.collection('reviews').add({stars,name:rname.value.trim().slice(0,60)||'Grahak',text:text.slice(0,600),ts:Date.now()});rmsg.textContent='Review save ho gaya. Dhanyavaad!';rtext.value='';upd()}
+  catch(_){rmsg.textContent='Yahan save nahi ho paya. WhatsApp wala button use karein.'}
+  rsave.disabled=false;
+});
+
+/* 3D hero */
+(function(){
+  const host=document.getElementById('stage');
+  if(!window.THREE||!host)return;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(_){return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
+  const orbit=new THREE.Group();orbit.rotation.x=.22;scene.add(orbit);
+  const R=2.7,cards=[];
+  S.forEach((s,i)=>{
+    const cv=document.createElement('canvas');drawCard(cv,s);
+    const tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.56),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));
+    m.userData.a=i/S.length*Math.PI*2;orbit.add(m);cards.push(m);
+  });
+  const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.8,.22,120,16),new THREE.MeshBasicMaterial({color:0xff2e3b,wireframe:true}));
+  scene.add(knot);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.7,.025,8,160),new THREE.MeshBasicMaterial({color:0xffc233,transparent:true,opacity:.7}));
+  ring.rotation.x=Math.PI/2.3;scene.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(4.3,.015,8,160),new THREE.MeshBasicMaterial({color:0xff4fa3,transparent:true,opacity:.5}));
+  ring2.rotation.x=Math.PI/2.1;ring2.rotation.y=.5;scene.add(ring2);
+  const pg=new THREE.BufferGeometry(),n=260,pos=new Float32Array(n*3);
+  for(let i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=(Math.random()-.5)*9;pos[i*3+2]=(Math.random()-.5)*8}
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffc233,size:.05,transparent:true,opacity:.8}));
+  scene.add(pts);
+  function size(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.set(0,.4,10.5/Math.min(1,cam.aspect*1.05));cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+  new ResizeObserver(size).observe(host);size();
+  let tx=0,ty=0,cx=0,cy=0,drag=false,lx=0,spin=0,vis=true;
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5);if(drag){spin+=(e.clientX-lx)*.008;lx=e.clientX}});
+  host.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;host.style.cursor='grabbing'});
+  addEventListener('pointerup',()=>{drag=false;host.style.cursor=''});
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis)loop()}).observe(host);
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wp=new THREE.Vector3(),clock=new THREE.Clock();
+  function frame(){
+    const t=clock.getElapsedTime();
+    cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+    orbit.rotation.y=(calm?0:t*.32)+spin;orbit.rotation.x=.22+cy*.5;orbit.position.x=cx*.6;
+    knot.rotation.x=calm?0:t*.5;knot.rotation.y=calm?0:t*.7;
+    knot.scale.setScalar(calm?1:1+Math.sin(t*2)*.07);
+    ring.rotation.z=calm?0:t*.45;ring2.rotation.z=calm?0:-t*.3;
+    pts.rotation.y=calm?0:t*.03;
+    cards.forEach((m,i)=>{
+      const a=m.userData.a;m.position.set(Math.sin(a)*R,Math.sin(t*1.2+i*1.3)*.18*(calm?0:1),Math.cos(a)*R);
+      const e=calm?1:Math.min(1,Math.max(0,(t-i*.15)/1.2));m.scale.setScalar(Math.max(.001,1-Math.pow(1-e,3)));
+      m.lookAt(cam.position);m.getWorldPosition(wp);
+      const k=(wp.z+R)/(2*R);m.material.opacity=.5+.5*Math.max(0,Math.min(1,k));
+    });
+    renderer.render(scene,cam);
+  }
+  function loop(){if(!vis)return;frame();if(!calm)requestAnimationFrame(loop)}
+  frame();loop();
+})();
+})();
+</script>
+
+</body>
+</html>
